@@ -49,5 +49,13 @@ Thumbs.db
 *.tmp
 *.bak
 
+# Backups de base de datos — pueden contener datos reales
+*.backup
+*.dump
+*.sql.gz
+
+# Archivos de prueba locales
+test_*.pdf
+
 backend/.env
 backend/runtime/

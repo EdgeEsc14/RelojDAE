@@ -428,20 +428,7 @@ def listar_tipos_contratacion(
 
 
 
-def obtener_todos_catalogos(db: Session) -> dict:
-    return {
-        "unidades_organizacionales": listar_unidades_organizacionales(db=db),
-        "puestos": listar_puestos(db=db),
-        "tipos_turno": listar_tipos_turno(db=db),
-        "horarios": listar_horarios(db=db),
-        "dispositivos": listar_dispositivos(db=db),
-        "roles": listar_roles(db=db),
-        "tipos_marcacion": listar_tipos_marcacion(db=db),
-        "tipos_incidencia": listar_tipos_incidencia(db=db),
-        "tipos_contratacion": listar_tipos_contratacion(db=db),
-    }
-
-def listar_tipos_contratacion(
+def listar_tipos_justificante(
     db: Session,
     q: str | None = None,
     activo: bool | None = True,
@@ -458,21 +445,33 @@ def listar_tipos_contratacion(
             codigo,
             nombre,
             descripcion,
-            activo
-        FROM personal.tipos_contratacion
+            requiere_documento,
+            requiere_numero_documento,
+            etiqueta_numero_documento,
+            activo,
+            orden_visual
+        FROM asistencia.tipos_justificante
         {where_sql}
         ORDER BY
-            codigo,
+            orden_visual,
             nombre
         """
     )
 
-    rows = db.execute(
-        query,
-        params,
-    ).mappings().all()
+    rows = db.execute(query, params).mappings().all()
 
-    return [
-        dict(row)
-        for row in rows
-    ]
+    return [dict(row) for row in rows]
+
+
+def obtener_todos_catalogos(db: Session) -> dict:
+    return {
+        "unidades_organizacionales": listar_unidades_organizacionales(db=db),
+        "puestos": listar_puestos(db=db),
+        "tipos_turno": listar_tipos_turno(db=db),
+        "horarios": listar_horarios(db=db),
+        "dispositivos": listar_dispositivos(db=db),
+        "roles": listar_roles(db=db),
+        "tipos_marcacion": listar_tipos_marcacion(db=db),
+        "tipos_incidencia": listar_tipos_incidencia(db=db),
+        "tipos_contratacion": listar_tipos_contratacion(db=db),
+    }

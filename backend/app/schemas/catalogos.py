@@ -111,6 +111,18 @@ class TipoIncidenciaCatalogoItem(BaseModel):
     orden_visual: int
 
 
+class TipoJustificanteCatalogoItem(BaseModel):
+    id: int
+    codigo: str
+    nombre: str
+    descripcion: str | None = None
+    requiere_documento: bool
+    requiere_numero_documento: bool
+    etiqueta_numero_documento: str | None = None
+    activo: bool
+    orden_visual: int
+
+
 class CatalogosTodosResponse(BaseModel):
     unidades_organizacionales: list[UnidadOrganizacionalCatalogoItem]
     puestos: list[PuestoCatalogoItem]
@@ -120,4 +132,4 @@ class CatalogosTodosResponse(BaseModel):
     roles: list[RolCatalogoItem]
     tipos_marcacion: list[TipoMarcacionCatalogoItem]
     tipos_incidencia: list[TipoIncidenciaCatalogoItem]
-    tipos_contratacion: list[TipoContratacionCatalogoItem]    
+    tipos_contratacion: list[TipoContratacionCatalogoItem]

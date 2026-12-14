@@ -1,0 +1,21 @@
+BEGIN;
+
+CREATE SCHEMA IF NOT EXISTS organizacion
+    AUTHORIZATION reloj_app;
+
+CREATE SCHEMA IF NOT EXISTS personal
+    AUTHORIZATION reloj_app;
+
+CREATE SCHEMA IF NOT EXISTS asistencia
+    AUTHORIZATION reloj_app;
+
+CREATE SCHEMA IF NOT EXISTS seguridad
+    AUTHORIZATION reloj_app;
+
+CREATE SCHEMA IF NOT EXISTS dispositivos
+    AUTHORIZATION reloj_app;
+
+CREATE SCHEMA IF NOT EXISTS auditoria
+    AUTHORIZATION reloj_app;
+
+COMMIT;

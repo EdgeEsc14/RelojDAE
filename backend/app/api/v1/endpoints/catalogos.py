@@ -11,6 +11,7 @@ from app.repositories.catalogos_repo import (
     listar_roles,
     listar_tipos_contratacion,
     listar_tipos_incidencia,
+    listar_tipos_justificante,
     listar_tipos_marcacion,
     listar_tipos_turno,
     listar_unidades_organizacionales,
@@ -21,9 +22,10 @@ from app.schemas.catalogos import (
     DispositivoCatalogoItem,
     HorarioCatalogoItem,
     PuestoCatalogoItem,
-    TipoContratacionCatalogoItem,
     RolCatalogoItem,
+    TipoContratacionCatalogoItem,
     TipoIncidenciaCatalogoItem,
+    TipoJustificanteCatalogoItem,
     TipoMarcacionCatalogoItem,
     TipoTurnoCatalogoItem,
     UnidadOrganizacionalCatalogoItem,
@@ -38,33 +40,7 @@ router = APIRouter(
     ],
 )
 
-@router.get(
-    "/tipos-contratacion",
-)
-def get_tipos_contratacion(
-    db: Annotated[
-        Session,
-        Depends(get_db),
-    ],
-    q: Annotated[
-        str | None,
-        Query(
-            description="Buscar por código o nombre"
-        ),
-    ] = None,
-    activo: Annotated[
-        bool | None,
-        Query(
-            description="Filtrar por activo/inactivo"
-        ),
-    ] = True,
-) -> list[dict]:
 
-    return listar_tipos_contratacion(
-        db=db,
-        q=q,
-        activo=activo,
-    )
 @router.get("/todos", response_model=CatalogosTodosResponse)
 def get_todos_catalogos(
     db: Annotated[Session, Depends(get_db)],
@@ -81,11 +57,7 @@ def get_unidades_organizacionales(
     q: Annotated[str | None, Query(description="Buscar por código, nombre o clave orgánica")] = None,
     activo: Annotated[bool | None, Query(description="Filtrar por activo/inactivo")] = True,
 ) -> list[dict]:
-    return listar_unidades_organizacionales(
-        db=db,
-        q=q,
-        activo=activo,
-    )
+    return listar_unidades_organizacionales(db=db, q=q, activo=activo)
 
 
 @router.get(
@@ -97,38 +69,20 @@ def get_puestos(
     q: Annotated[str | None, Query(description="Buscar por código o nombre")] = None,
     activo: Annotated[bool | None, Query(description="Filtrar por activo/inactivo")] = True,
 ) -> list[dict]:
-    return listar_puestos(
-        db=db,
-        q=q,
-        activo=activo,
-    )
+    return listar_puestos(db=db, q=q, activo=activo)
+
+
 @router.get(
     "/tipos-contratacion",
     response_model=list[TipoContratacionCatalogoItem],
 )
 def get_tipos_contratacion(
-    db: Annotated[
-        Session,
-        Depends(get_db),
-    ],
-    q: Annotated[
-        str | None,
-        Query(
-            description="Buscar por código o nombre"
-        ),
-    ] = None,
-    activo: Annotated[
-        bool | None,
-        Query(
-            description="Filtrar por activo/inactivo"
-        ),
-    ] = True,
+    db: Annotated[Session, Depends(get_db)],
+    q: Annotated[str | None, Query(description="Buscar por código o nombre")] = None,
+    activo: Annotated[bool | None, Query(description="Filtrar por activo/inactivo")] = True,
 ) -> list[dict]:
-    return listar_tipos_contratacion(
-        db=db,
-        q=q,
-        activo=activo,
-    )
+    return listar_tipos_contratacion(db=db, q=q, activo=activo)
+
 
 @router.get(
     "/tipos-turno",
@@ -139,11 +93,7 @@ def get_tipos_turno(
     q: Annotated[str | None, Query(description="Buscar por código o nombre")] = None,
     activo: Annotated[bool | None, Query(description="Filtrar por activo/inactivo")] = True,
 ) -> list[dict]:
-    return listar_tipos_turno(
-        db=db,
-        q=q,
-        activo=activo,
-    )
+    return listar_tipos_turno(db=db, q=q, activo=activo)
 
 
 @router.get(
@@ -155,11 +105,7 @@ def get_horarios(
     q: Annotated[str | None, Query(description="Buscar por código, nombre o tipo de turno")] = None,
     activo: Annotated[bool | None, Query(description="Filtrar por activo/inactivo")] = True,
 ) -> list[dict]:
-    return listar_horarios(
-        db=db,
-        q=q,
-        activo=activo,
-    )
+    return listar_horarios(db=db, q=q, activo=activo)
 
 
 @router.get(
@@ -171,11 +117,7 @@ def get_dispositivos(
     q: Annotated[str | None, Query(description="Buscar por código, nombre, IP, ubicación, modelo o serie")] = None,
     activo: Annotated[bool | None, Query(description="Filtrar por activo/inactivo")] = True,
 ) -> list[dict]:
-    return listar_dispositivos(
-        db=db,
-        q=q,
-        activo=activo,
-    )
+    return listar_dispositivos(db=db, q=q, activo=activo)
 
 
 @router.get(
@@ -187,11 +129,7 @@ def get_roles(
     q: Annotated[str | None, Query(description="Buscar por código o nombre")] = None,
     activo: Annotated[bool | None, Query(description="Filtrar por activo/inactivo")] = True,
 ) -> list[dict]:
-    return listar_roles(
-        db=db,
-        q=q,
-        activo=activo,
-    )
+    return listar_roles(db=db, q=q, activo=activo)
 
 
 @router.get(
@@ -203,11 +141,7 @@ def get_tipos_marcacion(
     q: Annotated[str | None, Query(description="Buscar por código o nombre")] = None,
     activo: Annotated[bool | None, Query(description="Filtrar por activo/inactivo")] = True,
 ) -> list[dict]:
-    return listar_tipos_marcacion(
-        db=db,
-        q=q,
-        activo=activo,
-    )
+    return listar_tipos_marcacion(db=db, q=q, activo=activo)
 
 
 @router.get(
@@ -219,8 +153,16 @@ def get_tipos_incidencia(
     q: Annotated[str | None, Query(description="Buscar por código o nombre")] = None,
     activo: Annotated[bool | None, Query(description="Filtrar por activo/inactivo")] = True,
 ) -> list[dict]:
-    return listar_tipos_incidencia(
-        db=db,
-        q=q,
-        activo=activo,
-    )
+    return listar_tipos_incidencia(db=db, q=q, activo=activo)
+
+
+@router.get(
+    "/tipos-justificante",
+    response_model=list[TipoJustificanteCatalogoItem],
+)
+def get_tipos_justificante(
+    db: Annotated[Session, Depends(get_db)],
+    q: Annotated[str | None, Query(description="Buscar por código o nombre")] = None,
+    activo: Annotated[bool | None, Query(description="Filtrar por activo/inactivo")] = True,
+) -> list[dict]:
+    return listar_tipos_justificante(db=db, q=q, activo=activo)

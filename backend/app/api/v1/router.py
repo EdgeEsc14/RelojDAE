@@ -13,6 +13,7 @@ from app.api.v1.endpoints import (
     health,
     horarios,
     incidencias,
+    justificantes,
     marcaciones,
     politicas,
     reportes,
@@ -32,6 +33,7 @@ router.include_router(horarios.router)
 router.include_router(usuarios.router)
 router.include_router(reportes.router)
 router.include_router(incidencias.router)
+router.include_router(justificantes.router)
 router.include_router(calendario.router)
 router.include_router(dispositivos.router)
 router.include_router(branding.router)

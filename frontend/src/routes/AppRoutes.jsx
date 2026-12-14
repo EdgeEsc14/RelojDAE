@@ -29,6 +29,9 @@ import AttendanceRawPage from "../pages/attendance/AttendanceRawPage";
 
 import IncidentsPage from "../pages/incidents/IncidentsPage";
 import IncidentDetailPage from "../pages/incidents/IncidentDetailPage";
+import JustificantesPage       from "../pages/justificantes/JustificantesPage";
+import NuevoJustificantePage   from "../pages/justificantes/NuevoJustificantePage";
+import JustificanteDetailPage  from "../pages/justificantes/JustificanteDetailPage";
 
 import ReportsPage from "../pages/reports/ReportsPage";
 import EmployeeReportPage from "../pages/reports/EmployeeReportPage";
@@ -197,6 +200,32 @@ function AppRoutes() {
               requiredModule={MODULES.INCIDENCIAS}
             >
               <IncidentDetailPage />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Justificantes */}
+        <Route
+          path="/justificantes"
+          element={
+            <ProtectedRoute requiredModule={MODULES.INCIDENCIAS}>
+              <JustificantesPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/justificantes/nuevo"
+          element={
+            <ProtectedRoute requiredModule={MODULES.INCIDENCIAS}>
+              <NuevoJustificantePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/justificantes/:justificanteId"
+          element={
+            <ProtectedRoute requiredModule={MODULES.INCIDENCIAS}>
+              <JustificanteDetailPage />
             </ProtectedRoute>
           }
         />

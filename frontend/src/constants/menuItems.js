@@ -4,6 +4,7 @@ import {
   CalendarDays,
   ClipboardList,
   Clock,
+  FileCheck,
   FileText,
   Fingerprint,
   LayoutDashboard,
@@ -38,6 +39,13 @@ export const menuItems = [
     label: "Incidencias",
     path: "/incidents",
     icon: AlertTriangle,
+    module: MODULES.INCIDENCIAS,
+  },
+  {
+    label: "Justificantes",
+    ownLabel: "Mis Justificantes",
+    path: "/justificantes",
+    icon: FileCheck,
     module: MODULES.INCIDENCIAS,
   },
   {

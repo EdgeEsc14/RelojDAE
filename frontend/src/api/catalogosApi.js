@@ -41,4 +41,8 @@ export const catalogosApi = {
   listarTiposIncidencia: () => {
     return apiRequest("/catalogos/tipos-incidencia");
   },
+
+  listarTiposJustificante: () => {
+    return apiRequest("/catalogos/tipos-justificante");
+  },
 };
